@@ -119,6 +119,11 @@
 #include <opencv2/opencv_modules.hpp>
 #endif
 #include <opencv2/opencv.hpp>
+#if CV_MAJOR_VERSION > 4 && defined(HAVE_OPENCV_GEOMETRY)
+// distanceTransform and the DIST_* constants live in the geometry module from OpenCV 5,
+// which opencv.hpp does not include
+#include <opencv2/geometry.hpp>
+#endif
 #ifdef HAVE_OPENCV_GPU
 #if CV_MAJOR_VERSION > 2
 #include <opencv2/cudaarithm.hpp>
